@@ -1,0 +1,82 @@
+## Steps to install the blueflood-statsd-backend
+
+Clone the statsd repository
+
+```
+git clone https://github.com/etsy/statsd.git
+```
+
+In a separate directory clone the blueflood statsd backend
+
+```
+git clone git@github.com:tilogaat/blueflood-statsd-backend.git
+```
+
+Install nodejs.
+
+```
+sudo apt-get install nodejs
+```
+
+If you are on Ubuntu, there may be another program called node. Make sure you purge it and then install nodejs
+
+
+Install the node package manager program npm. 
+```
+sudo apt-get install npm
+```
+
+Now navigate to the statsd directory
+```
+cd /path/to/statsd
+```
+
+Let's install the statsd backend using npm now. 
+```
+npm install /path/to/blueflood-statsd-backend
+```
+
+If all goes well, you should see the module under node_modules
+```
+ls node_modules
+```
+
+Let us create a statsd config file called local.config and put the following into it. Assuming blueflood ingestion
+is running on 127.0.0.1 and port 19000
+```
+{
+	backends: ["statsd-blueflood-backend"],
+	flushInterval: 60000,
+	dumpMessages: true,
+	blueflood: {
+		"tenantId": "333333",
+		"endpoint": "http://127.0.0.1:19000"
+	}
+}
+```
+
+9. Now, let us run statsd with the given config. 
+```
+nodejs stats.js local.config
+```
+Troubleshooting tip: If you see an error that the server cannot find the module "statsd-blueflood-backend", then do ls node_modules and see if that module 
+
+If all goes well, the nodejs statsd server should be up and running now.
+```
+12 Sep 15:25:40 - reading config file: local.config
+12 Sep 15:25:41 - server is up
+```
+
+To test: Statsd keeps generating stats about iself. These stats should be sent to Blueflood if the configuration is right
+```
+{ counters: { 'statsd.bad_lines_seen': 0, 'statsd.packets_received': 0 },
+  gauges: {},
+  timers: {},
+  timer_counters: {},
+  sets: {},
+  counter_rates: { 'statsd.bad_lines_seen': 0, 'statsd.packets_received': 0 },
+  timer_data: {},
+  pctThreshold: [ 90 ],
+  histogram: undefined,
+  statsd_metrics: { processing_time: 0 } }
+```
