@@ -54,7 +54,7 @@ is running on 127.0.0.1 and port 19000
 	}
 }
 ```
-##Integrating with Rackspace Cloud Metrics - Just add your Rackspace Username and Api Key to the config as shown. 
+Integrating with Rackspace Cloud Metrics - Just add your Rackspace Username and Api Key to the config as shown. 
 If the keys are present, the metrics will be sent to the Cloud Metrics endpoint. If not, they will be sent to the endpoint in the configuration. 
 
 ```
