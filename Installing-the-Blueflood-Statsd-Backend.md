@@ -54,8 +54,23 @@ is running on 127.0.0.1 and port 19000
 	}
 }
 ```
+##Integrating with Rackspace Cloud Metrics - Just add your Rackspace Username and Api Key to the config as shown. 
+If the keys are present, the metrics will be sent to the Cloud Metrics endpoint. If not, they will be sent to the endpoint in the configuration. 
 
-9. Now, let us run statsd with the given config. 
+```
+"blueflood": {
+  "tenantId": "333333",
+  "endpoint": "http://iad.metrics-ingest.api.rackspacecloud.com:80",
+  "authModule": "./auth",
+  "authClass": "RaxAuth",
+  "authParams": {
+    "raxusername": "my_cloud_user_name",
+    "raxapikey": "my_rax_api_key"
+  }
+}
+```
+
+Now, let us run statsd with the given config. 
 ```
 nodejs stats.js local.config
 ```
