@@ -42,13 +42,16 @@ ls node_modules
 ```
 
 Let us create a statsd config file called local.config and put the following into it. Assuming blueflood ingestion
-is running on 127.0.0.1 and port 19000
+is running on 127.0.0.1 and port 19000 (Example config here: https://github.com/etsy/statsd/blob/master/exampleConfig.js)
+Also, please set the deleteIdleStats flag to true, since the way Statsd sends us the 0d out values, is unexpected in some cases. 
+
 ```
 {
     backends: ["statsd-blueflood-backend"],
     port: 8125,
     flushInterval: 10000,
     dumpMessages: true,
+    deleteIdleStats: true,
     "blueflood": {
         "tenantId": "333333",
         "endpoint": "http://127.0.0.1:19000",
