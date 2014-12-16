@@ -45,13 +45,20 @@ Let us create a statsd config file called local.config and put the following int
 is running on 127.0.0.1 and port 19000
 ```
 {
-	backends: ["statsd-blueflood-backend"],
-	flushInterval: 60000,
-	dumpMessages: true,
-	blueflood: {
-		"tenantId": "333333",
-		"endpoint": "http://127.0.0.1:19000"
-	}
+    backends: ["statsd-blueflood-backend"],
+    port: 8125,
+    flushInterval: 10000,
+    dumpMessages: true,
+    "blueflood": {
+        "tenantId": "333333",
+        "endpoint": "http://iad.metrics-ingest.api.rackspacecloud.com:80",
+        "authModule": "./auth",
+        "authClass": "RaxAuth",
+        "authParams": {
+                "raxusername": "my_cloud_user_name",
+                "raxapikey": "my_rax_api_key"
+        }
+    }
 }
 ```
 Integrating with Rackspace Cloud Metrics - Just add your Rackspace Username and Api Key to the config as shown. 
