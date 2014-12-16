@@ -51,7 +51,7 @@ is running on 127.0.0.1 and port 19000
     dumpMessages: true,
     "blueflood": {
         "tenantId": "333333",
-        "endpoint": "http://iad.metrics-ingest.api.rackspacecloud.com:80",
+        "endpoint": "http://127.0.0.1:19000",
         "authModule": "./auth",
         "authClass": "RaxAuth",
         "authParams": {
