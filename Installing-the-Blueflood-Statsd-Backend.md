@@ -105,8 +105,9 @@ To test: Statsd keeps generating stats about iself. These stats should be sent t
   histogram: undefined,
   statsd_metrics: { processing_time: 0 } }
 ```
-You can also send us timers, counters, gauges as shown in the following link 
+You can also send statsd timers, counters, gauges as shown in the following link 
 https://www.digitalocean.com/community/tutorials/how-to-configure-statsd-to-collect-arbitrary-stats-for-graphite-on-ubuntu-14-04
+All these will be sent to BF
 
 ```
 echo "sample.gauge:10|g" | nc -u -w0 127.0.0.1 8125
