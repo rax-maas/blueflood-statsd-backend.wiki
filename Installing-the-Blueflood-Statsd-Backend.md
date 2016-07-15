@@ -9,7 +9,7 @@ git clone https://github.com/etsy/statsd.git
 In a separate directory clone the blueflood statsd backend
 
 ```
-git clone git@github.com:tilogaat/blueflood-statsd-backend.git
+git clone git@github.com:rackerlabs/blueflood-statsd-backend.git
 ```
 
 Install nodejs.
